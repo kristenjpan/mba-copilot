@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  BookOpen,
   Check,
   ChevronDown,
   ChevronRight,
@@ -50,6 +51,10 @@ interface DocumentTreeProps {
   working: string | null;
   /** Starts (with what to show) or ends (null) one of the tree's own changes. */
   onWorkingChange: (working: string | null) => void;
+  /** Builds a study guide from a folder's documents (its path, and every document ID in it). */
+  onStudyGuide: (folderPath: string, documentIds: string[]) => void;
+  /** True while a guide or an answer is being written, so a second can't start. */
+  studyGuideBusy: boolean;
 }
 
 interface TreeNode {
@@ -181,6 +186,8 @@ export default function DocumentTree({
   onMove,
   working,
   onWorkingChange,
+  onStudyGuide,
+  studyGuideBusy,
 }: DocumentTreeProps) {
   const [expandedFolders, setExpandedFolders] = useState<Set<string>>(new Set());
   const [editing, setEditing] = useState<Editing | null>(null);
@@ -535,6 +542,17 @@ export default function DocumentTree({
                 >
                   <Pencil className="w-4 h-4 text-columbia-600" />
                 </button>
+                {folderDocIds.length > 0 && (
+                  <button
+                    onClick={() => onStudyGuide(node.path, folderDocIds)}
+                    disabled={studyGuideBusy}
+                    className="opacity-0 group-hover:opacity-100 p-1.5 hover:bg-columbia-100 rounded transition-all disabled:cursor-not-allowed disabled:opacity-40"
+                    title="Build a study guide from this folder"
+                    aria-label={`Build a study guide from ${node.name}`}
+                  >
+                    <BookOpen className="w-4 h-4 text-columbia-600" />
+                  </button>
+                )}
                 {folderDocIds.length > 0 && (
                   <div
                     className={`w-5 h-5 rounded border-2 flex items-center justify-center cursor-pointer transition-all opacity-0 group-hover:opacity-100 ${

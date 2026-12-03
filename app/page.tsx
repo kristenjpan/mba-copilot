@@ -28,6 +28,7 @@ import type {
   DocumentsResponse,
   ExtractResponse,
   Message,
+  StudyGuideResponse,
   UploadResponse,
 } from './types';
 import { DEFAULT_SETTINGS } from './types';
@@ -668,6 +669,53 @@ export default function Home() {
 
   const searchScope = scopeLabel(selectedDocIds, documents.map((d) => d.id), documentsLoaded);
 
+  // One click on a folder's book icon: its documents become a study guide, shown in the chat
+  // like an answer (with its sources underneath).
+  const handleStudyGuide = async (folderPath: string, documentIds: string[]) => {
+    if (isLoading || documentIds.length === 0) return;
+    setMessages((prev) => [
+      ...prev,
+      { role: 'user', content: `Build a study guide from the folder "${folderPath}".` },
+    ]);
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const res = await fetch('/api/backend/study-guide', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ folder: folderPath, document_ids: documentIds, settings }),
+      });
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.detail || 'Failed to build the study guide');
+      }
+
+      const data: StudyGuideResponse = await res.json();
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          content: data.guide,
+          sources: data.sources,
+          weakMatches: data.weak_matches,
+        },
+      ]);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'An error occurred');
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          content: 'Sorry, I could not build that study guide. Please try again.',
+        },
+      ]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const handleNewChat = () => {
     if (messages.length > 0 && !confirm('Start a new chat? Current conversation will be cleared.')) {
       return;
@@ -835,6 +883,8 @@ export default function Home() {
               onMove={moveDocuments}
               working={treeWork ?? (isUploading ? 'Uploading…' : null)}
               onWorkingChange={changeTreeWork}
+              onStudyGuide={handleStudyGuide}
+              studyGuideBusy={isLoading}
             />
           </div>
 

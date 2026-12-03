@@ -34,6 +34,12 @@ export interface ChatResponse {
   weak_matches?: boolean;
 }
 
+export interface StudyGuideResponse {
+  guide: string; // Markdown: key terms, frameworks, formulas and discussion questions
+  sources: Source[];
+  weak_matches?: boolean;
+}
+
 export interface UploadResponse {
   success: boolean;
   document_id: string;
