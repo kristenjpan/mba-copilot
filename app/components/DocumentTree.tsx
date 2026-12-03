@@ -543,17 +543,6 @@ export default function DocumentTree({
                   <Pencil className="w-4 h-4 text-columbia-600" />
                 </button>
                 {folderDocIds.length > 0 && (
-                  <button
-                    onClick={() => onStudyGuide(node.path, folderDocIds)}
-                    disabled={studyGuideBusy}
-                    className="opacity-0 group-hover:opacity-100 p-1.5 hover:bg-columbia-100 rounded transition-all disabled:cursor-not-allowed disabled:opacity-40"
-                    title="Build a study guide from this folder"
-                    aria-label={`Build a study guide from ${node.name}`}
-                  >
-                    <BookOpen className="w-4 h-4 text-columbia-600" />
-                  </button>
-                )}
-                {folderDocIds.length > 0 && (
                   <div
                     className={`w-5 h-5 rounded border-2 flex items-center justify-center cursor-pointer transition-all opacity-0 group-hover:opacity-100 ${
                       allFolderSelected
@@ -581,6 +570,19 @@ export default function DocumentTree({
               </>
             )}
           </div>
+          {folderDocIds.length > 0 && !isRenaming && (
+            <div className="bg-white pb-2 pr-3" style={{ paddingLeft: `${depth * 1.5 + 2.25}rem` }}>
+              <button
+                onClick={() => onStudyGuide(node.path, folderDocIds)}
+                disabled={studyGuideBusy}
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-columbia-700 bg-columbia-50 border border-columbia-200 rounded-full hover:bg-columbia-100 hover:border-columbia-400 transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+                title="Build a study guide from this folder: key terms, frameworks, formulas and discussion questions"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                Study guide maker
+              </button>
+            </div>
+          )}
           {isExpanded && (
             <div className="divide-y divide-slate-100">
               {editing?.mode === 'create' && editing.parent === node.path && createRow(node.path, depth + 1)}

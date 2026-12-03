@@ -19,6 +19,7 @@ import ReactMarkdown from 'react-markdown';
 import DocumentTree from './components/DocumentTree';
 import PasswordGate from './components/PasswordGate';
 import SetupDiagnostics from './components/SetupDiagnostics';
+import StudyGuideBuilder from './components/StudyGuideBuilder';
 import SettingsModal, { loadSettings } from './components/SettingsModal';
 import type {
   ChatResponse,
@@ -869,6 +870,13 @@ export default function Home() {
               </div>
             )}
           </div>
+
+          {/* Study Guide Builder */}
+          <StudyGuideBuilder
+            documents={documents}
+            onBuild={handleStudyGuide}
+            disabled={isLoading || !documentsLoaded}
+          />
 
           {/* Document Tree */}
           <div className="flex-1 overflow-y-auto p-4">
