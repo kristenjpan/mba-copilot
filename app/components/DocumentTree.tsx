@@ -418,7 +418,7 @@ export default function DocumentTree({
           onDragStart={(e) => startDrag(e, { kind: 'document', id: doc.id })}
           onDragEnd={endDrag}
           className={`flex items-center gap-2.5 px-3 py-2.5 hover:bg-columbia-50 group transition-colors ${
-            isSelected ? 'bg-blue-50/50' : 'bg-white'
+            isSelected ? 'bg-columbia-50/50' : 'bg-white'
           } ${isDragged ? 'opacity-50' : ''}`}
           style={{ paddingLeft }}
         >

@@ -8,17 +8,31 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Olive green accent (replaces the course's original blue).
         columbia: {
-          50: '#f0f7ff',
-          100: '#e0efff',
-          200: '#b9dfff',
-          300: '#7cc4ff',
-          400: '#36a5ff',
-          500: '#0c87f2',
-          600: '#006fcf',
-          700: '#0058a7',
-          800: '#004a8a',
-          900: '#003d72',
+          50: '#f6f7ee',
+          100: '#eceed9',
+          200: '#d9deb5',
+          300: '#bfc88a',
+          400: '#a2ae5f',
+          500: '#7f8c3f',
+          600: '#556b2f',
+          700: '#455824',
+          800: '#3a4a20',
+          900: '#2f3b1b',
+        },
+        // Warm beige neutrals (replaces the cool gray slate).
+        slate: {
+          50: '#faf6ec',
+          100: '#f3ecdc',
+          200: '#e5dbc3',
+          300: '#d2c6a9',
+          400: '#a39c86',
+          500: '#857e68',
+          600: '#6b6652',
+          700: '#54503f',
+          800: '#3a3a28',
+          900: '#2a2a1c',
         },
       },
     },
